@@ -7,6 +7,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>鬼ヶ島 - DEMON ISLAND</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-title" content="鬼ヶ島2">
 <style>
 html,body { margin:0; padding:0; width:100%; height:100%; background:#000; overflow:hidden; overscroll-behavior:none; touch-action:none; }
 * { box-sizing:border-box; }
@@ -8144,6 +8148,12 @@ function drawBossTalkBox(){
 function loop(){frameTime=Date.now();try{update();draw();}catch(e){console.error('[LOOP]',e);}requestAnimationFrame(loop);}
 
 loop();
+</script>
+<script>
+  // アプリ化（PWA）：ホーム画面アイコン・オフライン用。ゲーム本体には関係しない。
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
 </script>
 </body>
 </html>
